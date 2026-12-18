@@ -1,0 +1,78 @@
+schema_version: 2
+manifest_role: submitted-input
+profile: standalone
+app_id: io.github.nimiplatform.endless-sky
+public_slug: endless-sky
+carriers:
+  - managed-web
+  - web
+routing_mode: spa
+surface_tone: auto
+access_mode: guest-preview
+locales:
+  en:
+    display_name: Endless Sky
+    summary: Local-first 2D space exploration, trading, and starship outfitting sandbox with an 18-system hyperspace star map, BFS route planner, dynamic commodity market, job board, live 2D spaceflight mini-stage, shipyard, outfitter, and on-demand AI Astrogator.
+  zh:
+    display_name: Endless Sky 无尽星海
+    summary: 本地优先的 2D 太空探索、贸易与舰船改装沙盒，内置 18 星系超空间星图、BFS 航线规划、动态商品交易所、空间站任务板、实时 2D 矢量太空飞行与自动停泊、造船厂改装坞及按需 AI 领航员。
+app_access:
+  - runtime.consume
+  - integration.provide
+ai_slots:
+  - slot_id: ship_navigator
+    capability_contract: text.generate
+    label: AI Astrogator & Spaceport Mission Narrator
+    description: Analyzes your current star system, ship cargo capacity, fuel reserves, credits, and regional commodity spreads to chart profitable trade routes and generate custom spaceport story contracts on demand.
+    required: true
+remote_access:
+  mode: direct
+storage_policy:
+  kind: nimi-mediated-default
+build:
+  output_dir: dist/renderer
+  build_command: pnpm run build
+  test_command: pnpm run test:app
+  targets:
+    desktop-universal:
+      payload_path: dist/renderer
+      runtime_entry: payload/index.html
+      build_command: pnpm run build
+    web:
+      payload_path: dist-web
+      runtime_entry: payload/index.html
+      build_command: pnpm run build:web
+local_development:
+  electron:
+    renderer_origin: http://127.0.0.1:4518
+  web:
+    command: pnpm run dev:web
+    local_port: 4518
+safety_profile:
+  intended_audience: general
+  content_descriptors: []
+  ai:
+    direct_interaction: true
+    interaction_notice: present
+    risk_features: []
+    subject_notice: not-applicable
+    outputs:
+      - modality: text
+        exposure: exportable
+        publication_control: not-applicable
+        in_product_notice: present
+        export_visible_marking: absent
+        machine_readable_marking: absent
+  data_practices:
+    publisher_direct_external_network: false
+    telemetry: []
+    third_party_account: none
+    user_content_sharing: none
+    commercial_features: []
+    sensitive_data_categories: []
+  high_impact_decision_uses: []
+metadata:
+  icon: assets/icon.png
+  author: Michael Zahniser & Endless Sky contributors (endless-sky/endless-sky); Nimi adaptation contributors
+  homepage_url: https://github.com/nimiplatform/endless-sky
+  support_url: https://github.com/nimiplatform/endless-sky/issues
